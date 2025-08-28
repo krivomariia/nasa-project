@@ -1,0 +1,20 @@
+{
+  "name": "nasa-project",
+  "version": "1.0.0",
+  "main": "index.js",
+  "author": "galleg0s <krivomariia@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "server": "npm run watch --prefix server",
+    "client": "npm run start --prefix client",
+    "watch": "concurrently \"npm run server\" \"npm run client\"",
+    "test": "npm run test --prefix server && npm run test --prefix client",
+    "install:server": "npm install --prefix server",
+    "install:client": "npm install --prefix client",
+    "install": "npm run install:server && npm run install:client",
+    "build:server": "npm run build --prefix client && npm run start --server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
