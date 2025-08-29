@@ -20,7 +20,6 @@ function getAllLaunches() {
 }
 
 function addNewLaunch(launch) {
-
     latestFlightNumber++;
 
     launches.set(latestFlightNumber, {
@@ -32,8 +31,22 @@ function addNewLaunch(launch) {
     });
 }
 
+function existsLaunchWithId(id) {
+    return launches.has(id);
+}
+
+function abortLaunchById(id) {
+    const aborted = launches.get(id);
+    aborted.upcoming = false;
+    aborted.success = false;
+    return aborted;
+}
+
+
 module.exports = {
     launches,
     getAllLaunches,
     addNewLaunch,
+    abortLaunchById,
+    existsLaunchWithId
 }
