@@ -10,9 +10,10 @@
     "watch": "concurrently \"npm run server\" \"npm run client\"",
     "test": "npm run test --prefix server && npm run test --prefix client",
     "install:server": "npm install --prefix server",
-    "install:client": "npm install --prefix client",
-    "install": "npm run install:server && npm run install:client",
-    "deploy": "npm run build --prefix client && npm run start --prefix server"
+    "install-client": "npm install --prefix client",
+    "install": "npm run install-server && npm run install-client",
+    "deploy": "npm run build --prefix client && npm run start --prefix server",
+    "deploy:aws": "npm run build --prefix client && aws s3 cp server/public/ s3://koshkakartoshkacirifufyry.com/ --recursive"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
